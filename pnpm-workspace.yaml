@@ -1,7 +1,10 @@
 packages:
   - packages/*/*
 
-onlyBuiltDependencies:
-  - bigint-buffer
-  - bufferutil
-  - utf-8-validate
+autoInstallPeers: true
+strictPeerDependencies: false
+
+allowBuilds:
+  bigint-buffer: true
+  bufferutil: true
+  utf-8-validate: true
