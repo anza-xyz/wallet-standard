@@ -5,6 +5,7 @@ import type { SolanaSignMessageFeature } from './signMessage.js';
 import type { SolanaSignTransactionFeature } from './signTransaction.js';
 import type { SolanaSignAndSendAllTransactionsFeature } from './signAndSendAllTransactions.js';
 import type { SolanaSignOffchainMessageFeature } from './signOffchainMessage.js';
+import type { SolanaSignTypedTransactionFeature } from './signTypedTransaction.js';
 
 /** TODO: docs */
 export type SolanaFeatures =
@@ -13,7 +14,8 @@ export type SolanaFeatures =
     | SolanaSignMessageFeature
     | SolanaSignTransactionFeature
     | SolanaSignAndSendAllTransactionsFeature
-    | SolanaSignOffchainMessageFeature;
+    | SolanaSignOffchainMessageFeature
+    | SolanaSignTypedTransactionFeature;
 
 /** TODO: docs */
 export type WalletWithSolanaFeatures = WalletWithFeatures<SolanaFeatures>;
@@ -24,3 +26,4 @@ export * from './signMessage.js';
 export * from './signTransaction.js';
 export * from './signAndSendAllTransactions.js';
 export * from './signOffchainMessage.js';
+export * from './signTypedTransaction.js';

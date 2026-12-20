@@ -50,5 +50,26 @@ export interface SolanaSignMessageOutput {
      * Optional type of the message signature produced.
      * If not provided, the signature must be Ed25519.
      */
-    readonly signatureType?: 'ed25519';
+    readonly signatureType?: SolanaSignatureType;
+
+    /**
+     * Optional SIMD-0759 signature scheme discriminant (0x00 = Ed25519, 0x01 = ML-DSA-44).
+     */
+    readonly schemeId?: SolanaSignatureSchemeId;
+
+    /**
+     * Optional System Program PDA bump used to derive an off-curve typed-signer address.
+     */
+    readonly bump?: number;
+
+    /**
+     * Optional full public key bytes for schemes whose public key is larger than 32 bytes (e.g., 1,312 B ML-DSA-44).
+     */
+    readonly publicKey?: Uint8Array;
 }
+
+/** Supported signature types for Solana message and sign-in outputs. */
+export type SolanaSignatureType = 'ed25519' | 'ml-dsa-44';
+
+/** SIMD-0759 typed signature scheme discriminants (0x00 = Ed25519, 0x01 = ML-DSA-44). */
+export type SolanaSignatureSchemeId = 0x00 | 0x01;

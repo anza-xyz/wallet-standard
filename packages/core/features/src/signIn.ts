@@ -1,4 +1,5 @@
 import type { WalletAccount } from '@wallet-standard/base';
+import type { SolanaSignatureSchemeId, SolanaSignatureType } from './signMessage.js';
 
 /** Name of the feature. */
 export const SolanaSignIn = 'solana:signIn';
@@ -129,7 +130,22 @@ export interface SolanaSignInOutput {
      * Optional type of the message signature produced.
      * If not provided, the signature must be Ed25519.
      */
-    readonly signatureType?: 'ed25519';
+    readonly signatureType?: SolanaSignatureType;
+
+    /**
+     * Optional SIMD-0759 signature scheme discriminant (0x00 = Ed25519, 0x01 = ML-DSA-44).
+     */
+    readonly schemeId?: SolanaSignatureSchemeId;
+
+    /**
+     * Optional System Program PDA bump used to derive an off-curve typed-signer address.
+     */
+    readonly bump?: number;
+
+    /**
+     * Optional full public key bytes for schemes whose public key is larger than 32 bytes (e.g., 1,312 B ML-DSA-44).
+     */
+    readonly publicKey?: Uint8Array;
 
     /**
      * Optional format of the message that was signed.
