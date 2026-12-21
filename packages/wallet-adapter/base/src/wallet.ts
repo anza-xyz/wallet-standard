@@ -294,13 +294,16 @@ export class SolanaWalletAdapterWallet implements Wallet {
             });
 
             if (latestBlockhash) {
-                await connection.confirmTransaction(
+                const { value } = await connection.confirmTransaction(
                     {
                         ...latestBlockhash,
                         signature,
                     },
                     commitment || 'confirmed'
                 );
+                if (value.err) {
+                    throw new Error(`Transaction ${signature} failed: ${JSON.stringify(value.err)}`);
+                }
             }
 
             outputs.push({ signature: bs58.decode(signature) });
