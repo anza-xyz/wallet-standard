@@ -26,6 +26,7 @@
         "types": "./lib/types/index.d.ts"
     },
     "scripts": {
+        "test": "node --test test/wallet.test.js",
         "clean": "shx mkdir -p lib && shx rm -rf lib",
         "package": "shx mkdir -p lib/cjs && shx echo '{ \"type\": \"commonjs\" }' > lib/cjs/package.json"
     },
